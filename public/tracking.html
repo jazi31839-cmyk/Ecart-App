@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order | LuxeCart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="tracking-page">
+
+    <nav class="navbar">
+        <div class="logo">LuxeCart<span class="dot">.</span></div>
+        <div class="nav-links">
+            <a href="index.html">Back to Home</a>
+        </div>
+    </nav>
+
+    <div class="tracking-container">
+        <h1>Track Your Order</h1>
+        <p>Enter your mobile number to see the status of your purchase.</p>
+
+        <div class="search-box">
+            <input type="tel" id="track-input" placeholder="Enter Mobile Number">
+            <button onclick="trackOrder()">Track</button>
+        </div>
+
+        <div id="tracking-result" class="tracking-result hidden">
+            <!-- Results injected here -->
+        </div>
+    </div>
+
+    <script>
+        async function trackOrder() {
+            const mobile = document.getElementById('track-input').value;
+            const resultDiv = document.getElementById('tracking-result');
+
+            if (!mobile) {
+                alert("Please enter a mobile number");
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/track/${mobile}`);
+                const data = await response.json();
+
+                resultDiv.innerHTML = '';
+                resultDiv.classList.remove('hidden');
+
+                if (data.success) {
+                    data.orders.forEach(order => {
+                        const orderElem = document.createElement('div');
+                        orderElem.className = 'order-card';
+                        orderElem.innerHTML = `
+                            <h3>Order ID: <span class="highlight">${order.orderId}</span></h3>
+                            <p><strong>Status:</strong> <span class="status-badge ${order.status.toLowerCase()}">${order.status}</span></p>
+                            <p><strong>Items:</strong> ${order.items.length} items</p>
+                            <p><strong>Date:</strong> ${new Date(order.date).toLocaleDateString()}</p>
+                            <ul>
+                                ${order.items.map(item => `<li>${item.name} - $${item.price}</li>`).join('')}
+                            </ul>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar ${order.status.toLowerCase()}"></div>
+                            </div>
+                        `;
+                        resultDiv.appendChild(orderElem);
+                    });
+                } else {
+                    resultDiv.innerHTML = `<p class="error-msg">${data.message}</p>`;
+                }
+            } catch (err) {
+                console.error("Error tracking order:", err);
+                resultDiv.innerHTML = `<p class="error-msg">Failed to track order. Please try again.</p>`;
+            }
+        }
+    </script>
+</body>
+
+</html>

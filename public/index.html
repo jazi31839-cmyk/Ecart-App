@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeCart | Premium Shopping</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">LuxeCart<span class="dot">.</span></div>
+        <div class="nav-links">
+            <a href="#" class="active" onclick="filterProducts('all')">Home</a>
+            <a href="#" onclick="filterProducts('men')">Men</a>
+            <a href="#" onclick="filterProducts('women')">Women</a>
+            <a href="#" onclick="filterProducts('home')">Home</a>
+            <a href="tracking.html">Track Order</a>
+        </div>
+        <div class="nav-icons">
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Elevate Your Lifestyle</h1>
+            <p>Curated collections for the modern individual.</p>
+            <button class="cta-btn" onclick="scrollToShop()">Shop Now</button>
+        </div>
+    </header>
+
+    <!-- Products Section -->
+    <section id="shop" class="shop-section">
+        <h2 class="section-title">Latest Collections</h2>
+        <div class="categories-filter">
+            <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+            <button class="filter-btn" onclick="filterProducts('men')">Men</button>
+            <button class="filter-btn" onclick="filterProducts('women')">Women</button>
+            <button class="filter-btn" onclick="filterProducts('home')">Home</button>
+        </div>
+        
+        <div id="product-grid" class="product-grid">
+            <!-- Products injected here -->
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button onclick="toggleCart()" class="close-cart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items here -->
+            <p class="empty-msg">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content">
+            <h2>Secure Checkout</h2>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="cust-name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number (For Tracking)</label>
+                    <input type="tel" id="cust-mobile" required placeholder="+1 234 567 8900">
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea id="cust-address" required placeholder="123 Main St, City"></textarea>
+                </div>
+                <!-- Payment simplified for demo -->
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select>
+                        <option>Credit Card (Mock)</option>
+                        <option>PayPal (Mock)</option>
+                        <option>Cash on Delivery</option>
+                    </select>
+                </div>
+                <button type="submit" class="pay-btn">Place Order</button>
+                <button type="button" class="cancel-btn" onclick="closeCheckout()">Cancel</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Order Success Modal -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content success-content">
+            <i class="fa-solid fa-circle-check"></i>
+            <h2>Order Placed!</h2>
+            <p>Your tracking number is your Mobile Number.</p>
+            <p id="order-id-display"></p>
+            <button class="pay-btn" onclick="location.reload()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
